@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemanth - Cloud Traffic Management System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f172a;color:#fff;padding:16px}
+.container{max-width:950px;margin:auto}
+h1{text-align:center;color:#38bdf8} .sub{text-align:center;color:#94a3b8;margin:6px 0 16px;font-size:14px}
+.card{background:#1e293b;padding:18px;border-radius:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#0f172a;padding:14px;border-radius:10px;text-align:center}
+.stat b{font-size:24px;display:block} .small{font-size:12px;color:#94a3b8;line-height:1.6}
+button{padding:11px 16px;background:#22c55e;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin:4px}
+button.grey{background:#475569;color:#fff} button.red{background:#ef4444;color:#fff}
+select,input{padding:11px;border-radius:8px;border:none;outline:none;width:100%;background:#fff;color:#000;margin-top:6px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{border:1px solid #475569;padding:8px;text-align:left}
+.bar{height:18px;background:#334155;border-radius:10px;overflow:hidden;margin-top:4px}
+.fill{height:100%}
+.badge{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:bold}
+.live{color:#22c55e;animation:blink 1s infinite} @keyframes blink{50%{opacity:.3}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🚦 Cloud Traffic Management</h1>
+<p class="sub">Real-Time Traffic Analytics • Ingestion → Processing → Dashboard • Hosted on Cloud • By Hemanth</p>
+<p style="text-align:center"><span class="live">● LIVE</span> <span class="small">Streaming every 3 sec | Last Update: <span id="lastUpdate"></span></span></p>
+
+<div class="card"><h3>📊 Live City Overview</h3><div class="grid">
+<div class="stat"><b id="totalVeh">0</b><span class="small">Total Vehicles / hr</span></div>
+<div class="stat"><b id="avgSpeed" style="color:#22c55e">0 km/h</b><span class="small">Avg Speed</span></div>
+<div class="stat"><b id="congestion" style="color:#facc15">0%</b><span class="small">Congestion Level</span></div>
+<div class="stat"><b id="incidents" style="color:#ef4444">0</b><span class="small">Active Incidents</span></div>
+</div>
+<button onclick="startStream()">▶ Start Live Stream</button><button class="red" onclick="stopStream()">⏹ Stop</button><button class="grey" onclick="simulateIncident()">🚨 Simulate Incident</button><button class="grey" onclick="exportData()">⬇ Export Report</button>
+</div>
+
+<div class="card"><h3>🛣️ Live Junctions - Real-Time</h3>
+<div class="row"><div><label>Filter by Area</label><select id="areaFilter" onchange="renderRoads()"><option value="all">All Areas</option><option value="Guntur">Guntur</option><option value="Hyderabad">Hyderabad</option><option value="Vijayawada">Vijayawada</option></select></div>
+<div><label>Sort By</label><select id="sortBy" onchange="renderRoads()"><option value="traffic">Highest Traffic</option><option value="speed">Lowest Speed</option></select></div></div>
+<div id="roads"></div></div>
+
+<div class="card"><h3>🚦 Signal Control - Smart Signals</h3><div id="signals"></div><p class="small">Smart Signal Logic: If traffic HIGH → Green time increases automatically. This is how real smart cities work!</p></div>
+
+<div class="card"><h3>📝 Report Incident</h3><div class="row"><div><label>Location</label><input id="incLoc" placeholder="Ex: Guntur - Brodipet"></div><div><label>Type</label><select id="incType"><option>Accident</option><option>Road Work</option><option>Heavy Rain</option><option>Vehicle Breakdown</option></select></div></div>
+<button class="green" style="width:100%" onclick="reportIncident()">Report Incident 🚨</button><div id="incidentList"></div></div>
+
+<div class="card"><h3>☁️ How This System Works - Streaming Pipeline</h3><p class="small" style="color:#cbd5e1">
+<b>1. INGESTION:</b> Sensors / Cameras / GPS send data every 3 sec → Cloud (AWS Kinesis / IoT Core)<br>
+<b>2. PROCESSING:</b> Lambda / Spark processes data → Calculates Avg Speed, Congestion, Traffic<br>
+<b>3. STORAGE:</b> DynamoDB / BigQuery stores history for analytics<br>
+<b>4. DASHBOARD:</b> This page shows Live
